@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AP102</title>
+  <meta name="description" content="Central AP102 com clima, notícias, gastos e jogos.">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="space-scene" aria-hidden="true">
+    <div class="galaxy-layer"></div>
+    <div class="nebula-layer"></div>
+    <div class="sun-disc"></div>
+    <div class="moon-disc"></div>
+    <div class="cloud-layer cloud-layer-1"></div>
+    <div class="cloud-layer cloud-layer-2"></div>
+    <div class="star-layer star-layer-1"></div>
+    <div class="star-layer star-layer-2"></div>
+    <div class="star-layer star-layer-3"></div>
+    <div class="mountain-layer mountain-layer-back"></div>
+    <div class="mountain-layer mountain-layer-front"></div>
+    <div class="tree-line tree-line-back"></div>
+    <div class="tree-line tree-line-front"></div>
+    <div class="shooting-star shooting-star-1"></div>
+    <div class="shooting-star shooting-star-2"></div>
+    <div class="shooting-star shooting-star-3"></div>
+    <div class="laser-bolt laser-bolt-1"></div>
+    <div class="laser-bolt laser-bolt-2"></div>
+    <div class="laser-bolt laser-bolt-3"></div>
+    <div class="fighter fighter-1"><span class="fighter-laser"></span></div>
+    <div class="fighter fighter-2"><span class="fighter-laser"></span></div>
+    <div class="fighter fighter-3"><span class="fighter-laser"></span></div>
+    <div class="ufo ufo-1 ufo-scout ufo-dir-right"><span class="ufo-beam"></span><span class="ufo-laser"></span></div>
+    <div class="ufo ufo-2 ufo-cruiser ufo-dir-right"><span class="ufo-beam"></span><span class="ufo-laser"></span></div>
+    <div class="ufo ufo-3 ufo-delta ufo-dir-left"><span class="ufo-laser"></span></div>
+    <div class="ufo ufo-4 ufo-orbiter ufo-dir-left"><span class="ufo-beam"></span><span class="ufo-laser"></span></div>
+    <div class="ufo ufo-5 ufo-scout ufo-dir-right"><span class="ufo-laser"></span></div>
+    <div class="ufo ufo-6 ufo-cruiser ufo-dir-left"><span class="ufo-laser"></span></div>
+    <div class="ufo ufo-7 ufo-delta ufo-dir-right"><span class="ufo-laser"></span></div>
+    <div class="ufo ufo-8 ufo-mothership ufo-dir-left"><span class="ufo-beam"></span><span class="ufo-laser"></span></div>
+    <div class="rain-layer rain-layer-1"></div>
+    <div class="rain-layer rain-layer-2"></div>
+    <div class="storm-flash"></div>
+  </div>
+
+  <div class="space-overlay" aria-hidden="true">
+    <div class="fighter fighter-overlay fighter-ol-1"><span class="fighter-laser"></span></div>
+    <div class="ufo ufo-overlay ufo-ol-1 ufo-scout ufo-dir-left"><span class="ufo-beam"></span><span class="ufo-laser"></span></div>
+    <div class="mjolnir mjolnir-overlay">
+      <span class="mjolnir-bolt mjolnir-bolt-1"></span>
+      <span class="mjolnir-bolt mjolnir-bolt-2"></span>
+      <span class="mjolnir-bolt mjolnir-bolt-3"></span>
+    </div>
+    <div class="thor-fly thor-overlay">
+      <span class="thor-bolt thor-bolt-1"></span>
+      <span class="thor-bolt thor-bolt-2"></span>
+    </div>
+    <div id="skyEffects" class="sky-effects"></div>
+    <div id="thorFuryFlash" class="thor-fury-flash"></div>
+  </div>
+
+  <div class="scroll-progress" aria-hidden="true">
+    <span id="scrollBar"></span>
+  </div>
+
+  <div class="page-shell">
+    <section id="clima" class="weather-topbar container" aria-label="Resumo do clima em Lajeado/RS">
+      <div class="weather-topbar-head">
+        <div class="weather-topbar-title">
+          <strong>Clima • Lajeado/RS</strong>
+          <span id="topWeatherUpdated">Atualizando...</span>
+        </div>
+        <button class="btn btn-small weather-refresh-btn" id="refreshWeather" type="button" aria-label="Atualizar clima" title="Atualizar clima">
+          <span class="refresh-icon" aria-hidden="true">↻</span>
+        </button>
+      </div>
+      <div class="weather-topbar-track">
+        <button class="weather-scroll-btn weather-scroll-prev" id="weatherScrollPrev" type="button" aria-label="Ver métricas anteriores">
+          ◀
+        </button>
+        <div class="weather-topbar-list">
+          <span class="weather-chip" data-weather-key="temp">🌡️ <strong id="topWeatherTemp">-</strong></span>
+          <span class="weather-chip" data-weather-key="feels">🥵 <strong id="topWeatherFeels">-</strong></span>
+          <span class="weather-chip" data-weather-key="humidity">💧 <strong id="topWeatherHumidity">-</strong></span>
+          <span class="weather-chip" data-weather-key="wind">🌬️ <strong id="topWeatherWind">-</strong></span>
+          <span class="weather-chip" data-weather-key="gust">💨 <strong id="topWeatherGust">-</strong></span>
+          <span class="weather-chip" data-weather-key="condition">🌦️ <strong id="topWeatherCondition">-</strong></span>
+          <span class="weather-chip" data-weather-key="rain">🌧️ <strong id="topWeatherRain">-</strong></span>
+          <span class="weather-chip" data-weather-key="cloud">☁️ <strong id="topWeatherCloud">-</strong></span>
+          <span class="weather-chip" data-weather-key="pressure">🧭 <strong id="topWeatherPressure">-</strong></span>
+          <span class="weather-chip" data-weather-key="uv">☀️ <strong id="topWeatherUv">-</strong></span>
+          <span class="weather-chip" data-weather-key="dewPoint">💦 <strong id="topWeatherDewPoint">-</strong></span>
+          <span class="weather-chip" data-weather-key="pollen">🌱 <strong id="topWeatherPollen">-</strong></span>
+          <span class="weather-chip" data-weather-key="moon">🌙 <strong id="topWeatherMoon">-</strong></span>
+          <span class="weather-chip" data-weather-key="season">🍂 <strong id="topWeatherSeason">-</strong></span>
+          <span class="weather-chip" data-weather-key="risk">⛈️ <strong id="topWeatherRisk" class="risk-tag">-</strong></span>
+        </div>
+        <button class="weather-scroll-btn weather-scroll-next" id="weatherScrollNext" type="button" aria-label="Ver próximas métricas">
+          ▶
+        </button>
+      </div>
+    </section>
+
+    <header class="top-header">
+      <nav class="main-nav container" aria-label="Menu principal">
+        <a class="brand" href="#inicio">
+          <img class="brand-logo" src="logo.png" alt="Logo AP102">
+          <span>AP102</span>
+        </a>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="menuLinks">
+          Menu
+        </button>
+        <ul id="menuLinks" class="menu-links">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#links">Links</a></li>
+          <li><a href="#clima">Clima</a></li>
+          <li><a href="#gastos">Gastos</a></li>
+          <li><a href="#conduta">Conduta</a></li>
+          <li><a href="#jogo">🎮 Jogos</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="container layout">
+      <details class="panel reveal visible main-block" id="inicio">
+        <summary><span>🏠 Início</span></summary>
+        <div class="main-block-body hero">
+          <div class="hero-main">
+            <p class="badge">PROTOCOLO AP102</p>
+            <h1>Central AP102</h1>
+            <p class="hero-text">Notícias, clima, gastos e jogos em um painel só.</p>
+            <div class="hero-actions">
+              <a class="btn" href="#gastos">Gastos</a>
+              <a class="btn btn-outline" href="#jogo">Jogos</a>
+            </div>
+          </div>
+
+          <aside class="live-panel">
+            <div class="live-head">
+              <h2>Radar</h2>
+              <p id="liveClock">--:--:--</p>
+            </div>
+            <p id="newsStatus" class="status-line">Carregando manchetes...</p>
+            <article id="headlineCard" class="headline-card" hidden>
+              <p id="headlineSource" class="headline-source">Fonte</p>
+              <h3 id="headlineTitle">Título</h3>
+              <p id="headlineMeta" class="headline-meta"></p>
+              <a id="headlineLink" class="headline-link" href="#" target="_blank" rel="noopener noreferrer">Abrir notícia</a>
+            </article>
+            <div class="ticker-wrap">
+              <div id="headlineTicker" class="ticker-track"></div>
+            </div>
+          </aside>
+        </div>
+      </details>
+
+      <details class="panel reveal main-block" id="links">
+        <summary><span>🔗 Links</span></summary>
+        <div class="main-block-body">
+          <h2>Links AP102</h2>
+          <p class="section-text">Notícias, OVNIs, clima RS e utilidades.</p>
+          <div class="links-tools">
+            <button class="btn btn-small btn-outline" id="toggleAllLinks" type="button">Abrir tudo</button>
+          </div>
+          <div class="link-grid">
+          <details class="link-card link-accordion">
+            <summary><span>Notícias</span></summary>
+            <ul class="link-list">
+              <li><a href="https://g1.globo.com/" target="_blank" rel="noopener noreferrer">G1</a></li>
+              <li><a href="https://www.nytimes.com/" target="_blank" rel="noopener noreferrer">The New York Times</a></li>
+              <li><a href="https://www.bbc.com/news" target="_blank" rel="noopener noreferrer">BBC News</a></li>
+              <li><a href="https://www.reuters.com/world/" target="_blank" rel="noopener noreferrer">Reuters</a></li>
+              <li><a href="https://apnews.com/" target="_blank" rel="noopener noreferrer">Associated Press</a></li>
+              <li><a href="https://www.aljazeera.com/" target="_blank" rel="noopener noreferrer">Al Jazeera</a></li>
+            </ul>
+          </details>
+
+          <details class="link-card link-accordion">
+            <summary><span>OVNIs</span></summary>
+            <ul class="link-list">
+              <li><a href="https://mufon.com/" target="_blank" rel="noopener noreferrer">MUFON</a></li>
+              <li><a href="https://nuforc.org/" target="_blank" rel="noopener noreferrer">NUFORC</a></li>
+              <li><a href="https://www.theblackvault.com/" target="_blank" rel="noopener noreferrer">The Black Vault</a></li>
+              <li><a href="https://projects.iq.harvard.edu/galileo" target="_blank" rel="noopener noreferrer">Galileo Project (Harvard)</a></li>
+              <li><a href="https://www.ufo.com.br/" target="_blank" rel="noopener noreferrer">Revista UFO</a></li>
+            </ul>
+          </details>
+
+          <details class="link-card link-accordion">
+            <summary><span>Clima RS</span></summary>
+            <ul class="link-list">
+              <li><a href="https://defesacivil.rs.gov.br/inicial" target="_blank" rel="noopener noreferrer">Defesa Civil RS</a></li>
+              <li><a href="https://alertas2.inmet.gov.br/" target="_blank" rel="noopener noreferrer">INMET AlertAS</a></li>
+              <li><a href="https://www.cptec.inpe.br/" target="_blank" rel="noopener noreferrer">CPTEC/INPE</a></li>
+              <li><a href="https://www.windy.com/" target="_blank" rel="noopener noreferrer">Windy</a></li>
+              <li><a href="https://www.climatempo.com.br/radar" target="_blank" rel="noopener noreferrer">Radar Climatempo</a></li>
+            </ul>
+          </details>
+
+          <details class="link-card link-accordion">
+            <summary><span>Global</span></summary>
+            <ul class="link-list">
+              <li><a href="https://www.un.org/" target="_blank" rel="noopener noreferrer">ONU</a></li>
+              <li><a href="https://www.who.int/" target="_blank" rel="noopener noreferrer">OMS (WHO)</a></li>
+              <li><a href="https://www.worldbank.org/" target="_blank" rel="noopener noreferrer">Banco Mundial</a></li>
+              <li><a href="https://ourworldindata.org/" target="_blank" rel="noopener noreferrer">Our World in Data</a></li>
+              <li><a href="https://www.oecd.org/" target="_blank" rel="noopener noreferrer">OCDE</a></li>
+              <li><a href="https://earthdata.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA Earthdata</a></li>
+            </ul>
+          </details>
+        </div>
+
+          <div class="link-grid link-grid-secondary">
+          <details class="link-card link-accordion">
+            <summary><span>IAs</span></summary>
+            <ul class="link-list">
+              <li><a href="https://chat.openai.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a></li>
+              <li><a href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Claude</a></li>
+              <li><a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Google Gemini</a></li>
+              <li><a href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer">Microsoft Copilot</a></li>
+              <li><a href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer">Perplexity</a></li>
+              <li><a href="https://www.midjourney.com/" target="_blank" rel="noopener noreferrer">Midjourney</a></li>
+              <li><a href="https://x.ai/" target="_blank" rel="noopener noreferrer">Grok (xAI)</a></li>
+              <li><a href="https://chat.mistral.ai/" target="_blank" rel="noopener noreferrer">Le Chat (Mistral AI)</a></li>
+              <li><a href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer">DeepSeek</a></li>
+            </ul>
+          </details>
+
+          <details class="link-card link-accordion">
+            <summary><span>Serviços Lajeado</span></summary>
+            <ul class="link-list">
+              <li><a href="https://www.google.com/maps/search/ar+condicionado+em+Lajeado+RS/" target="_blank" rel="noopener noreferrer">Ar-condicionado em Lajeado (Maps)</a></li>
+              <li><a href="https://www.google.com/maps/search/materiais+de+construcao+em+Lajeado+RS/" target="_blank" rel="noopener noreferrer">Materiais de construção em Lajeado (Maps)</a></li>
+              <li><a href="https://www.google.com/maps/search/eletricista+em+Lajeado+RS/" target="_blank" rel="noopener noreferrer">Eletricistas em Lajeado (Maps)</a></li>
+              <li><a href="https://www.google.com/maps/search/encanador+em+Lajeado+RS/" target="_blank" rel="noopener noreferrer">Encanadores em Lajeado (Maps)</a></li>
+              <li><a href="https://www.google.com/maps/search/serralheria+em+Lajeado+RS/" target="_blank" rel="noopener noreferrer">Serralheria em Lajeado (Maps)</a></li>
+              <li><a href="https://www.google.com/maps/search/vidracaria+em+Lajeado+RS/" target="_blank" rel="noopener noreferrer">Vidraçaria em Lajeado (Maps)</a></li>
+            </ul>
+          </details>
+
+          <details class="link-card link-accordion">
+            <summary><span>Restaurantes</span></summary>
+            <ul class="link-list">
+              <li><a href="https://www.google.com/maps/search/restaurantes+em+Lajeado+RS/" target="_blank" rel="noopener noreferrer">Restaurantes em Lajeado (Maps)</a></li>
+              <li><a href="https://www.google.com/maps/search/churrascaria+em+Lajeado+RS/" target="_blank" rel="noopener noreferrer">Churrascarias em Lajeado (Maps)</a></li>
+              <li><a href="https://www.google.com/maps/search/comida+italiana+em+Lajeado+RS/" target="_blank" rel="noopener noreferrer">Comida italiana em Lajeado (Maps)</a></li>
+              <li><a href="https://www.google.com/maps/search/sushi+em+Lajeado+RS/" target="_blank" rel="noopener noreferrer">Sushi em Lajeado (Maps)</a></li>
+              <li><a href="https://www.google.com/maps/search/pizzaria+em+Lajeado+RS/" target="_blank" rel="noopener noreferrer">Pizzarias em Lajeado (Maps)</a></li>
+              <li><a href="https://www.ifood.com.br/delivery/lajeado-rs" target="_blank" rel="noopener noreferrer">iFood Lajeado</a></li>
+            </ul>
+          </details>
+
+          <details class="link-card link-accordion">
+            <summary><span>Fast food</span></summary>
+            <ul class="link-list">
+              <li><a href="https://www.ifood.com.br/delivery/lajeado-rs" target="_blank" rel="noopener noreferrer">iFood Fast Food em Lajeado</a></li>
+              <li><a href="https://www.google.com/maps/search/hamburgueria+em+Lajeado+RS/" target="_blank" rel="noopener noreferrer">Hamburguerias em Lajeado (Maps)</a></li>
+              <li><a href="https://www.google.com/maps/search/xis+em+Lajeado+RS/" target="_blank" rel="noopener noreferrer">Xis em Lajeado (Maps)</a></li>
+              <li><a href="https://www.google.com/maps/search/cachorro+quente+em+Lajeado+RS/" target="_blank" rel="noopener noreferrer">Cachorro-quente em Lajeado (Maps)</a></li>
+              <li><a href="https://www.google.com/maps/search/pizza+delivery+em+Lajeado+RS/" target="_blank" rel="noopener noreferrer">Pizza delivery em Lajeado (Maps)</a></li>
+              <li><a href="https://www.google.com/maps/search/acai+em+Lajeado+RS/" target="_blank" rel="noopener noreferrer">Açaí em Lajeado (Maps)</a></li>
+            </ul>
+          </details>
+          </div>
+        </div>
+
+      </details>
+
+      <details class="panel reveal main-block" id="gastos">
+        <summary><span>💸 Gastos</span></summary>
+        <div class="main-block-body">
+          <h2>Calculadora de Gastos do AP</h2>
+          <p class="section-text">Cadastre gastos e divida de 1 a 5 pessoas.</p>
+
+          <div class="expense-layout">
+            <form id="expenseForm" class="expense-form">
+              <label for="expenseName">Nome do gasto</label>
+              <input id="expenseName" name="expenseName" type="text" maxlength="60" placeholder="Ex: Mercado" required>
+
+              <label for="expenseValue">Valor (R$)</label>
+              <input id="expenseValue" name="expenseValue" type="number" min="0" step="0.01" placeholder="0,00" required>
+
+              <button class="btn" type="submit">Adicionar gasto</button>
+              <button class="btn btn-outline" id="clearExpenses" type="button">Limpar tudo</button>
+            </form>
+
+            <article id="reportArea" class="report-area">
+              <header class="report-head">
+                <h3>Relatório AP102</h3>
+                <p id="reportDate"></p>
+              </header>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Gasto</th>
+                      <th>Valor</th>
+                      <th>Ação</th>
+                    </tr>
+                  </thead>
+                  <tbody id="expenseTableBody"></tbody>
+                </table>
+              </div>
+
+              <div class="totals">
+                <p>Total: <strong id="totalValue">R$ 0,00</strong></p>
+                <div class="split-row">
+                  <label for="splitCount">Dividir:</label>
+                  <select id="splitCount" name="splitCount">
+                    <option value="1">1 pessoa</option>
+                    <option value="2">2 pessoas</option>
+                    <option value="3">3 pessoas</option>
+                    <option value="4">4 pessoas</option>
+                    <option value="5">5 pessoas</option>
+                  </select>
+                  <button class="btn btn-small" id="calculateSplit" type="button">Dividir</button>
+                </div>
+                <p>Por pessoa: <strong id="splitValue">R$ 0,00</strong></p>
+              </div>
+
+              <div class="actions">
+                <button class="btn btn-small" id="saveImage" type="button">🖼️ Imagem</button>
+                <button class="btn btn-small" id="savePdf" type="button">📄 PDF</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </details>
+
+      <details class="panel reveal main-block" id="conduta">
+        <summary><span>📘 Conduta</span></summary>
+        <div class="main-block-body">
+          <h2>Conduta AP102</h2>
+          <details class="fold-card">
+            <summary><span>✅ Regras rápidas</span></summary>
+            <ul class="rules-list">
+              <li>Manter o ap limpo.</li>
+              <li>Respeitar horários de descanso.</li>
+              <li>Revezar tarefas com justiça.</li>
+              <li>Avisar visitas com antecedência.</li>
+              <li>Resolver conflitos no diálogo.</li>
+              <li>Agir em parceria e respeito.</li>
+            </ul>
+          </details>
+
+          <details class="fold-card">
+            <summary><span>🔁 Revezamento</span></summary>
+            <div class="rotation-box">
+              <table class="rotation-table">
+                <thead>
+                  <tr>
+                    <th>Tarefa</th>
+                    <th>S1</th>
+                    <th>S2</th>
+                    <th>S3</th>
+                    <th>S4</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Cozinha</td>
+                    <td>A</td>
+                    <td>B</td>
+                    <td>C</td>
+                    <td>D</td>
+                  </tr>
+                  <tr>
+                    <td>Banheiro</td>
+                    <td>B</td>
+                    <td>C</td>
+                    <td>D</td>
+                    <td>A</td>
+                  </tr>
+                  <tr>
+                    <td>Sala/quartos</td>
+                    <td>C</td>
+                    <td>D</td>
+                    <td>A</td>
+                    <td>B</td>
+                  </tr>
+                  <tr>
+                    <td>Lixo/reciclagem</td>
+                    <td>D</td>
+                    <td>A</td>
+                    <td>B</td>
+                    <td>C</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+
+          <details class="fold-card">
+            <summary><span>🤝 Pacto</span></summary>
+            <div class="family-pact">
+              <strong>AP102:</strong> Casa, respeito e parceria.
+            </div>
+          </details>
+        </div>
+      </details>
+
+      <details class="panel reveal main-block" id="jogo">
+        <summary><span>🎮 Jogos</span></summary>
+        <div class="main-block-body">
+          <h2>Jogos AP102</h2>
+          <p class="section-text">Links externos e dois jogos aqui no site.</p>
+
+          <details class="fold-card" id="jogo-links">
+            <summary><span>🎮 Links de jogos</span></summary>
+            <div class="games-links-block">
+              <ul class="game-showcase-list">
+                <li class="game-showcase-item">
+                  <a class="game-title-link" href="https://scapenow.netlify.app/" target="_blank" rel="noopener noreferrer">🚪👽 Scape Now</a>
+                  <p class="game-preview">Fuga rápida por fases.</p>
+                  <a class="game-open-btn" href="https://scapenow.netlify.app/" target="_blank" rel="noopener noreferrer">Abrir ↗</a>
+                </li>
+                <li class="game-showcase-item">
+                  <a class="game-title-link" href="https://worldwar2026.netlify.app/" target="_blank" rel="noopener noreferrer">🌍⚔️ World War 2026</a>
+                  <p class="game-preview">Estratégia global sob pressão.</p>
+                  <a class="game-open-btn" href="https://worldwar2026.netlify.app/" target="_blank" rel="noopener noreferrer">Abrir ↗</a>
+                </li>
+                <li class="game-showcase-item">
+                  <a class="game-title-link" href="https://wolfseminternet.netlify.app/" target="_blank" rel="noopener noreferrer">🐺🌐 Wolves na Internet</a>
+                  <p class="game-preview">Aventura digital com desafios.</p>
+                  <a class="game-open-btn" href="https://wolfseminternet.netlify.app/" target="_blank" rel="noopener noreferrer">Abrir ↗</a>
+                </li>
+                <li class="game-showcase-item">
+                  <a class="game-title-link" href="https://batalhanavaldobugs.netlify.app/" target="_blank" rel="noopener noreferrer">🚢🐞 Batalha Naval do Bugs</a>
+                  <p class="game-preview">Batalha naval arcade tática.</p>
+                  <a class="game-open-btn" href="https://batalhanavaldobugs.netlify.app/" target="_blank" rel="noopener noreferrer">Abrir ↗</a>
+                </li>
+              </ul>
+            </div>
+          </details>
+
+          <p class="section-text">Escolha um jogo. Funciona no PC e no celular.</p>
+
+          <div class="game-toolbar">
+            <div class="game-primary-controls">
+              <div class="game-tabs" role="tablist" aria-label="Selecionar jogo">
+                <button class="game-tab active" type="button" data-game-tab="tetris" aria-selected="true">Tetris</button>
+                <button class="game-tab" type="button" data-game-tab="invaders" aria-selected="false">Space Invaders</button>
+              </div>
+            </div>
+            <button class="btn btn-small btn-outline" id="toggleGameFullscreen" type="button">Tela cheia</button>
+          </div>
+
+          <div id="gameStage" class="game-stage">
+            <article id="panelTetris" class="game-panel active" data-game-panel="tetris">
+              <p class="section-text">Tetris da base. Inicia pausado.</p>
+
+              <div class="game-wrap">
+                <div class="game-canvas-shell">
+                  <canvas class="game-canvas" id="tetrisCanvas" width="300" height="600" aria-label="Jogo Tetris do AP102"></canvas>
+                  <button class="game-overlay-start" id="tetrisOverlayStart" type="button">START</button>
+                </div>
+                <div class="game-side">
+                  <p>Pontuação: <strong id="tetrisScore">0</strong></p>
+                  <p>Recorde: <strong id="tetrisHighScore">0</strong></p>
+                  <div class="next-piece">
+                    <p>Próxima peça</p>
+                    <canvas id="tetrisNextPiece" width="120" height="120" aria-label="Próxima peça do Tetris"></canvas>
+                  </div>
+                  <p id="tetrisStatus" class="status-line">Pausado. Toque em Retomar.</p>
+                  <div class="game-actions">
+                    <button class="btn btn-small" id="restartTetris" type="button">Reiniciar</button>
+                    <button class="btn btn-small btn-outline" id="toggleTetrisPause" type="button">Retomar</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="touch-controls" aria-label="Controles touch do Tetris">
+                <div class="touch-row top-row">
+                  <button class="touch-btn touch-action-btn tetris-touch-btn" type="button" data-action="rotate">Girar</button>
+                  <button class="touch-btn touch-action-btn tetris-touch-btn" type="button" data-action="drop">Queda</button>
+                </div>
+                <div class="touch-row">
+                  <button class="touch-btn touch-move-btn tetris-touch-btn" type="button" data-action="left" data-repeat="true" aria-label="Mover para esquerda">&larr;</button>
+                  <button class="touch-btn touch-move-btn tetris-touch-btn" type="button" data-action="down" data-repeat="true" aria-label="Descer">&darr;</button>
+                  <button class="touch-btn touch-move-btn tetris-touch-btn" type="button" data-action="right" data-repeat="true" aria-label="Mover para direita">&rarr;</button>
+                </div>
+              </div>
+            </article>
+
+            <article id="panelInvaders" class="game-panel" data-game-panel="invaders">
+              <p class="section-text">Space Invaders clássico. Inicia pausado.</p>
+
+              <div class="game-wrap">
+                <div class="game-canvas-shell">
+                  <canvas class="game-canvas" id="invadersCanvas" width="320" height="560" aria-label="Jogo Space Invaders do AP102"></canvas>
+                  <button class="game-overlay-start" id="invadersOverlayStart" type="button">START</button>
+                </div>
+                <div class="game-side">
+                  <p>Pontuação: <strong id="invadersScore">0</strong></p>
+                  <p>Recorde: <strong id="invadersHighScore">0</strong></p>
+                  <p>Vidas: <strong id="invadersLives">3</strong></p>
+                  <p id="invadersStatus" class="status-line">Pausado. Toque em Retomar.</p>
+                  <div class="game-actions">
+                    <button class="btn btn-small" id="restartInvaders" type="button">Reiniciar</button>
+                    <button class="btn btn-small btn-outline" id="toggleInvadersPause" type="button">Retomar</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="touch-controls" aria-label="Controles touch do Space Invaders">
+                <div class="touch-row">
+                  <button class="touch-btn touch-move-btn inv-touch-btn" type="button" data-action="left" data-repeat="true" aria-label="Mover para esquerda">&larr;</button>
+                  <button class="touch-btn touch-action-btn inv-touch-btn" type="button" data-action="shoot">Tiro</button>
+                  <button class="touch-btn touch-move-btn inv-touch-btn" type="button" data-action="right" data-repeat="true" aria-label="Mover para direita">&rarr;</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </details>
+    </main>
+
+    <footer class="container footer">
+      <p>AP102 • Central do apto 102.</p>
+    </footer>
+  </div>
+</body>
+</html>
