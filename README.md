@@ -29,6 +29,7 @@ Central web desenvolvida para organizar a rotina compartilhada do apartamento AP
 ## Como executar
 
 Abra index.html localmente ou publique a pasta raiz no Netlify.
+https://ap102.netlify.app/
 
 ## Deploy / Demonstracao
 
