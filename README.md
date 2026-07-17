@@ -1,45 +1,68 @@
-﻿# AP102 Room Dashboard
+# AP102 — Central residencial
 
-> Dashboard residencial completo para o apartamento AP102 em Lajeado/RS.
+Dashboard residencial para o apartamento AP102, em Lajeado/RS, com clima, manchetes, gastos compartilhados, regras de convivência e minijogos.
 
-## Sobre o projeto
+## Estado do projeto
 
-Central web desenvolvida para organizar a rotina compartilhada do apartamento AP102. Reune clima detalhado via Open-Meteo, manchetes internacionais, calculadora de gastos compartilhados com exportacao em PDF e imagem, regras de convivencia e mini-jogos arcade embutidos (Tetris e Space Invaders). Interface visual tematica espacial com animacoes, cenario dinamico e layout responsivo.
+Aplicação web estática executada no navegador. O repositório não define etapa de instalação nem de compilação, salvo quando indicado abaixo.
 
-## Funcionalidades principais
+## Funcionalidades
 
-- Previsao do tempo em Lajeado/RS com dados da Open-Meteo
-- Feed de noticias internacionais via Netlify Functions
-- Calculadora de gastos compartilhados com exportacao PDF e imagem
-- Secao de regras e convivencia do apartamento
-- Mini-jogos Tetris e Space Invaders integrados
-- Cenario animado com efeitos visuais e tema espacial
-- Layout responsivo para desktop e mobile
+- Clima de Lajeado/RS via Open-Meteo
+- Manchetes com fallback local
+- Calculadora de gastos e exportação
+- Regras de convivência
+- Tetris e Space Invaders integrados
+- Interface responsiva com tema espacial
 
-## Tecnologias utilizadas
+## Tecnologias
 
 - HTML5
 - CSS3
 - JavaScript
 - Netlify Functions
-- Open-Meteo API
+- Open-Meteo
 - html2canvas
 - jsPDF
 
-## Como executar
+## Estrutura principal
 
-Abra index.html localmente ou publique a pasta raiz no Netlify.
+- `index.html — interface`
+- `style.css — estilos`
+- `script.js — clima, notícias, gastos e jogos`
+- `netlify/functions/headlines.js — função de manchetes`
+- `netlify.toml — publicação da raiz e Functions`
 
-## Deploy / Demonstracao
+## Executar localmente
 
-https://github.com/thomasrangelbugs/ap102-room-dashboard
+Não há dependências de pacote nem comando de build registrado para este projeto. Abra `index.html` em um navegador moderno.
 
-## Repositorio
+## Como usar
 
-[github.com/thomasrangelbugs/ap102-room-dashboard](https://github.com/thomasrangelbugs/ap102-room-dashboard)
+- Abra a central e aguarde o carregamento do clima.
+- Use a área de gastos para registrar e exportar a divisão.
+- Acesse regras e minijogos pelas seções da página.
 
-## Autor
+## Integrações
 
-**Thomas Rangel Bugs**
+- Open-Meteo para dados meteorológicos.
+- A função `headlines` exige ambiente Netlify; localmente a interface pode usar manchetes de fallback.
 
-Desenvolvido para portfolio, estudo e pratica de desenvolvimento web/mobile.
+## Testes
+
+Não foi identificado script de teste automatizado. Valide manualmente os fluxos descritos em **Como usar**, em desktop e em viewport móvel.
+
+## Publicação
+
+- O `netlify.toml` define `publish = "."` e `functions = "netlify/functions"`.
+- Não há comando de build.
+
+## Limitações e segurança
+
+- Sem autenticação ou backend de usuários.
+- Dados externos dependem de rede.
+- A exportação acontece no navegador.
+
+## Repositório
+
+[redobrai-del/thomas-projetos](https://github.com/redobrai-del/thomas-projetos)
