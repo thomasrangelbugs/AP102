@@ -1,4 +1,4 @@
-# AP102 — Central residencial
+﻿# AP102 — Central residencial
 
 Dashboard residencial para o apartamento AP102, em Lajeado/RS, com clima, manchetes, gastos compartilhados, regras de convivência e minijogos.
 
@@ -63,6 +63,16 @@ Não foi identificado script de teste automatizado. Valide manualmente os fluxos
 - Dados externos dependem de rede.
 - A exportação acontece no navegador.
 
+
+## Requisitos
+
+- Navegador moderno (Chrome, Edge, Firefox ou Safari)
+- **Netlify CLI** (opcional) — para testar manchetes com Functions localmente: `netlify dev`
+
 ## Repositório
 
-[redobrai-del/thomas-projetos](https://github.com/redobrai-del/thomas-projetos)
+[thomasrangelbugs/ap102-room-dashboard](https://github.com/thomasrangelbugs/ap102-room-dashboard)
+
+## Autor
+
+**Thomas Rangel Bugs** — [github.com/thomasrangelbugs](https://github.com/thomasrangelbugs)
